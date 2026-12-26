@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "bun --hot src/index.ts",
-    "build": "bun run activity && bunx tailwindcss -i ./src/styles/global.css -o ./dist/dist.css && bun build ./src/index.html --outdir=dist --target=browser --minify --define:process.env.NODE_ENV='\"production\"' --env='BUN_PUBLIC_*'",
+    "build": "bun run activity && bunx tailwindcss -i ./src/styles/global.css -o ./dist/dist.css && bun build ./src/index.html --outdir=dist --target=browser --minify --define:process.env.NODE_ENV='\"production\"' --env='BUN_PUBLIC_*' && cp src/public/og.png dist/og.png",
     "start": "NODE_ENV=production bun src/index.ts",
     "activity": "bun scripts/github-activity.ts"
   },

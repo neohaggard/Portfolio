@@ -48,6 +48,10 @@ jobs:
       - name: Build site with Bun
         run: bun build ./src/index.html --outdir=dist --target=browser --minify --define:process.env.NODE_ENV='\"production\"' --env='BUN_PUBLIC_*'
 
+      # Bun doesn't bundle images referenced from meta tags
+      - name: Copy link preview image
+        run: cp src/public/og.png dist/og.png
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
